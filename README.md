@@ -32,10 +32,6 @@ Remove-Item Env:LARP_NO_MODS -ErrorAction SilentlyContinue
 
 Photo Studio displays its stock controller hints. Use the bindings above for the free camera.
 
-## Screenshots
-
-Photo Studio's Save Photo action uses the Xbox capture service. CNF-Larp Fast runner `44fb4ac76` returns unsupported for that call. Use Xbox Game Bar to save screenshots.
-
 ## Remove
 
 Close the game and remove `mods/PhotoModeFreeLook.dll`.
