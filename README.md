@@ -1,6 +1,6 @@
 # Photo Mode Free Look
 
-Standalone Windows mod for CNF-Larp Fast runner `44fb4ac76` with the Xbox Series X `1.0.2.1` game build. Open **Photo Studio** from the pause menu during free roam.
+Standalone Windows mod for CNF-Larp runner with the Xbox Series X `1.0.2.1` game build. Open **Photo Studio** from the pause menu during free roam.
 
 ## Install
 
@@ -31,10 +31,6 @@ Remove-Item Env:LARP_NO_MODS -ErrorAction SilentlyContinue
 | Hold A | Native Photo Studio Save Photo action |
 
 Photo Studio displays its stock controller hints. Use the bindings above for the free camera.
-
-## Screenshots
-
-Photo Studio's Save Photo action uses the Xbox capture service. CNF-Larp Fast runner `44fb4ac76` returns unsupported for that call. Use Xbox Game Bar to save screenshots.
 
 ## Remove
 
