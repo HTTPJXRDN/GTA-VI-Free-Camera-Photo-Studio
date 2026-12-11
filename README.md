@@ -1,6 +1,6 @@
 # Photo Mode Free Look
 
-Standalone Windows mod for CNF-Larp runner with the Xbox Series X `1.0.2.1` game build. Open **Photo Studio** from the pause menu during free roam.
+Free camera mod for CNF-Larp runner with the Xbox Series X `1.0.2.1` game build. Open **Photo Studio** from the pause menu during free roam.
 
 ## Install
 
