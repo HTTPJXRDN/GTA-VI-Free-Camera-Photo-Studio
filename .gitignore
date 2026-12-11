@@ -1,0 +1,33 @@
+# CMake and Visual Studio
+/build/
+/out/
+/.vs/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+CTestTestfile.cmake
+Testing/
+cmake_install.cmake
+compile_commands.json
+*.vcxproj.user
+
+# Build products and release archives
+*.dll
+*.asi
+*.exe
+*.lib
+*.obj
+*.exp
+*.pdb
+*.ilk
+*.zip
+
+# Local game files, settings, and logs
+/cache/
+/data/
+/logs/
+/mods/
+options.ini
+*.log
+*.log.*
+*.jsonl
