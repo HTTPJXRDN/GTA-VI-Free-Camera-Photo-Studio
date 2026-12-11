@@ -1,4 +1,5 @@
 #include "camera_geometry.h"
+#include "photo_ui_input.h"
 #include <windows.h>
 #include <Xinput.h>
 
@@ -74,8 +75,7 @@ SRWLOCK position_lock = SRWLOCK_INIT;
 Byte* tracked_camera;
 std::optional<FreeCamera> free_camera;
 Clock::time_point previous_frame;
-bool hide_button_was_down;
-bool ui_hidden;
+photo_mode::PhotoUiInput photo_ui_input;
 std::atomic<SdlGamepadButton> original_sdl_button;
 std::atomic<ULONGLONG> suppress_dpad_until;
 std::atomic<ULONGLONG> sdl_buttons_sampled_at;
@@ -209,13 +209,13 @@ FrameInput read_input(bool movement_locked) {
         return installed;
     }();
     const auto now = GetTickCount64();
-    const WORD physical_buttons = xbox_buttons().value_or(now - sdl_buttons_sampled_at.load() < 150 ? sdl_buttons.load() : 0);
+    auto controller_buttons = xbox_buttons();
+    if (!controller_buttons && now - sdl_buttons_sampled_at.load() < 150) controller_buttons = sdl_buttons.load();
+    const WORD physical_buttons = controller_buttons.value_or(0);
     auto* lock = image + input_lock_rva;
     reinterpret_cast<LockInput>(image + lock_input_rva)(lock);
-    const bool hide_down = (physical_buttons & XINPUT_GAMEPAD_Y) != 0 || held(hide_ui_button);
-    if (hide_down && !hide_button_was_down && !movement_locked) ui_hidden = !ui_hidden;
-    hide_button_was_down = hide_down;
-    const bool capture_dpad = ui_hidden && !movement_locked;
+    const bool hide_down = controller_buttons ? (physical_buttons & XINPUT_GAMEPAD_Y) != 0 : held(hide_ui_button);
+    const bool capture_dpad = photo_ui_input.capture_dpad(hide_down, movement_locked);
     // Expire the filter if Photo Studio's camera is destroyed without another update.
     suppress_dpad_until.store(capture_dpad ? now + 150 : 0);
     FrameInput result{};
@@ -269,8 +269,7 @@ void update_photo_camera(Byte* camera) {
     if (!belongs_to_photo_mode || tracked_camera != camera) {
         free_camera.reset();
         suppress_dpad_until.store(0);
-        ui_hidden = false;
-        hide_button_was_down = false;
+        photo_ui_input = {};
         tracked_camera = belongs_to_photo_mode ? camera : nullptr;
     }
     if (belongs_to_photo_mode) {

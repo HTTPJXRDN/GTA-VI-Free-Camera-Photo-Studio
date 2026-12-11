@@ -1,4 +1,5 @@
 #include "camera_geometry.h"
+#include "photo_ui_input.h"
 
 #include <cstdio>
 
@@ -14,6 +15,20 @@ bool same(Vector a, Vector b) {
 }  // namespace
 
 int main() {
+    PhotoUiInput ui;
+    if (ui.capture_dpad(false, false) || ui.capture_dpad(true, false) || ui.capture_dpad(true, false)
+        || !ui.capture_dpad(false, false) || !ui.capture_dpad(false, false)
+        || ui.capture_dpad(true, false) || ui.capture_dpad(false, false)) {
+        std::fputs("Photo Studio D-pad must change modes on Y release\n", stderr);
+        return 1;
+    }
+    ui = {};
+    if (ui.capture_dpad(true, false) || ui.capture_dpad(false, false)
+        || ui.capture_dpad(true, false) || ui.capture_dpad(true, true) || ui.capture_dpad(false, false)) {
+        std::fputs("Entering or locking Photo Studio with Y held must not toggle its D-pad mode\n", stderr);
+        return 1;
+    }
+
     const double gentle_input = axis_response(0.25, 0.12);
     if (axis_response(0.08, 0.12) != 0.0 || gentle_input <= 0.0 || gentle_input >= 0.08
         || axis_response(-0.25, 0.12) != -gentle_input || axis_response(1.0, 0.12) != 1.0) {

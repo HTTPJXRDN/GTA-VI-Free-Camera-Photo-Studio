@@ -23,7 +23,7 @@ Remove-Item Env:LARP_NO_MODS -ErrorAction SilentlyContinue
 | Right stick | Look around from the current camera position |
 | Left stick | Travel forward, backward, or sideways relative to the camera |
 | RT / LT | Raise / lower the camera |
-| Y | Hide or show the Photo Studio interface |
+| Release Y | Hide or show the Photo Studio interface |
 | D-pad Up / Down, interface hidden | Zoom in / out |
 | D-pad Left / Right, interface hidden | Roll the camera left / right |
 | D-pad, interface visible | Navigate and adjust native settings |
