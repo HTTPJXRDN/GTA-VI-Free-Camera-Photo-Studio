@@ -18,7 +18,7 @@ Remove-Item Env:LARP_NO_MODS -ErrorAction SilentlyContinue
 
 ## Controller
 
-| Control | Action |
+| Xbox Control | Action |
 | --- | --- |
 | Right stick | Look around from the current camera position |
 | Left stick | Travel forward, backward, or sideways relative to the camera |
